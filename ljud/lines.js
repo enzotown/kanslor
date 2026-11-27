@@ -1,0 +1,21 @@
+window.__ROST = {
+ "Kompisen fick en glass. Hur känner kompisen?": "kanslor-01",
+ "Bollen trillade i bäcken. Hur känner kompisen?": "kanslor-02",
+ "Det mullrade i skogen. Hur känner kompisen?": "kanslor-03",
+ "Kompisen fick en kram av mamma. Hur känner kompisen?": "kanslor-04",
+ "Ingen såg att kompisen var ensam. Hur känner kompisen?": "kanslor-05",
+ "En stor hund kom fram. Hur känner kompisen?": "kanslor-06",
+ "Glad!": "kanslor-07",
+ "Ledsen!": "kanslor-08",
+ "Rädd!": "kanslor-09",
+ "Hur känner kompisen?": "kanslor-10",
+ "Vad gör du?": "kanslor-11",
+ "Titta på munnen. Prova igen!": "kanslor-12",
+ "Åh, tack!": "kanslor-13",
+ "Vad snäll du är!": "kanslor-14",
+ "Nu blir kompisen glad!": "kanslor-15",
+ "Nja. Prova det andra.": "kanslor-16",
+ "Bra jobbat! Du är en bra kompis.": "kanslor-17",
+ "Nja — prova det andra.": "kanslor-18",
+ "Titta på munnen — prova igen!": "kanslor-19"
+};

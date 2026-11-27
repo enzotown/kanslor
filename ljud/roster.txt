@@ -1,0 +1,20 @@
+Kompisen fick en glass. Hur känner kompisen?
+Bollen trillade i bäcken. Hur känner kompisen?
+Det mullrade i skogen. Hur känner kompisen?
+Kompisen fick en kram av mamma. Hur känner kompisen?
+Ingen såg att kompisen var ensam. Hur känner kompisen?
+En stor hund kom fram. Hur känner kompisen?
+Glad!
+Ledsen!
+Rädd!
+Hur känner kompisen?
+Vad gör du?
+Titta på munnen. Prova igen!
+Åh, tack!
+Vad snäll du är!
+Nu blir kompisen glad!
+Nja. Prova det andra.
+Bra jobbat! Du är en bra kompis.
+# tillagda när talsyntesen togs bort
+Nja — prova det andra.
+Titta på munnen — prova igen!

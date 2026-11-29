@@ -121,6 +121,13 @@ function text(str, x, y, fs, col, align, bold) {
   ctx.fillStyle = col || COL.ink;
   ctx.fillText(str, x, y);
 }
+/* Centrerad text som pa smala skarmar inte far borja i Kottens 80x80-horn */
+function cornerSafe(str, fs, bold) {
+  let f = fs, tw = mw(str, f, bold);
+  const maxW = Math.max(120, W - 92);
+  while (tw > maxW && f > 11) { f -= 0.5; tw = mw(str, f, bold); }
+  return { x: Math.max(W / 2, 84 + tw / 2), fs: f };
+}
 function starPath(x, y, r) {
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -188,7 +195,9 @@ function drawSky() {
   g.addColorStop(0, COL.sky1); g.addColorStop(1, COL.sky2);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   /* sol */
-  const sx = W * 0.12, sy = H * 0.10, sr = Math.min(W, H) * 0.065;
+  const sr = Math.min(W, H) * 0.065;
+  // solen halls under Skolappars Kotten-horn (80×80 uppe till vanster), kvar till vanster
+  const sx = W * 0.12, sy = Math.max(H * 0.10, 84 + sr * 1.55);
   ctx.save(); ctx.globalAlpha = 0.5;
   el(sx, sy, sr * 1.55, sr * 1.55, '#fbe6b4');
   ctx.restore();
@@ -554,7 +563,8 @@ function drawStars() {
 
 /* ---------------- skärmar ---------------- */
 function header() {
-  text('Känslor och kompisar', W / 2, L.titleY + L.titleFs * 0.55, L.titleFs, COL.ink);
+  const tTitel = cornerSafe('Känslor och kompisar', L.titleFs);
+  text('Känslor och kompisar', tTitel.x, L.titleY + tTitel.fs * 0.55, tTitel.fs, COL.ink);
   let q = '';
   if (G.screen === 'spel') {
     if (G.phase === 'gissa') q = 'Hur känner kompisen?';
@@ -564,7 +574,8 @@ function header() {
   }
   if (!q) return;
   const fs = L.qFs;
-  text(q, W / 2, L.qY, fs, G.phase === 'gissat' ? KANSLA[G.kansla].mork : COL.dim, 'center', false);
+  const tq = cornerSafe(q, fs, false);
+  text(q, tq.x, L.qY, tq.fs, G.phase === 'gissat' ? KANSLA[G.kansla].mork : COL.dim, 'center', false);
 }
 
 function drawCaption() {
@@ -619,7 +630,8 @@ function drawIntro() {
   else drawFriend(L.friendX, fy, L.fw, 'glad', G.t, { happy: true });
   drawKotten(L.kottenX, fy, L.kottenW, G.free || 'glad', G.t, { happy: true });
 
-  text('Glad, ledsen eller rädd? Tryck och hjälp till.', W / 2, L.qY, L.qFs, COL.dim, 'center', false);
+  const tIntro = cornerSafe('Glad, ledsen eller rädd? Tryck och hjälp till.', L.qFs, false);
+  text('Glad, ledsen eller rädd? Tryck och hjälp till.', tIntro.x, L.qY, tIntro.fs, COL.dim, 'center', false);
 
   const r = clamp(Math.min(W * 0.13, H * 0.10), 44, 96);
   const by = H * 0.80;

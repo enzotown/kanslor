@@ -7,6 +7,11 @@
    snällt när en kompis behöver det. */
 'use strict';
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -717,6 +722,7 @@ function startSpel() {
 }
 
 function startRunda() {
+  skolStart();
   const r = RUNDOR[G.runda];
   G.kansla = r.k; G.phase = 'gissa'; G.wrongId = null; G.wrongT = 0;
   G.happy = false; G.until = 0; G.bubble = null; G.heartT = 0;
@@ -743,6 +749,7 @@ function valjHandling(id) {
   audio();
   if (id === RATT[G.kansla]) {
     G.phase = 'handlat'; G.happy = true; G.until = G.t + 2.6;
+    skolKlar(100);
     G.stjarnor = Math.min(ANTAL, G.stjarnor + 1); G.pop = 0; G.heartT = 1.6;
     SND.hjarta(); setTimeout(SND.ratt, 180);
     speak(['Åh, tack!', 'Vad snäll du är!', 'Nu blir kompisen glad!'][G.runda % 3], true);

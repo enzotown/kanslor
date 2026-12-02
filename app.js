@@ -470,17 +470,23 @@ function drawHandling(id, x, y, s) {
       ctx.beginPath(); ctx.moveTo(qx + s * 0.07 * sc, qy); ctx.lineTo(qx + s * 0.07 * sc, qy - s * 0.20 * sc); ctx.stroke();
     });
   } else if (id === 'hand') {
-    /* två händer som håller varandra */
-    [-1, 1].forEach(sg => {
-      ctx.save();
-      ctx.translate(x + sg * s * 0.24, y);
-      ctx.rotate(sg * -0.22);
-      rr(-s * 0.26, -s * 0.20, s * 0.44, s * 0.40, s * 0.14);
-      ctx.fillStyle = sg < 0 ? COL.fur : '#eabf92'; ctx.fill();
-      ctx.strokeStyle = COL.furD; ctx.lineWidth = s * 0.035; ctx.stroke();
-      ctx.restore();
-    });
-    el(x, y - s * 0.02, s * 0.12, s * 0.12, COL.heart);
+    /* two arms from each side, and the hands holding each other in the middle */
+    ctx.lineWidth = s * 0.17;
+    ctx.strokeStyle = COL.fur;
+    ctx.beginPath(); ctx.moveTo(x - s * 0.50, y + s * 0.30); ctx.quadraticCurveTo(x - s * 0.30, y + s * 0.08, x - s * 0.10, y + s * 0.04); ctx.stroke();
+    ctx.strokeStyle = '#eabf92';
+    ctx.beginPath(); ctx.moveTo(x + s * 0.50, y + s * 0.30); ctx.quadraticCurveTo(x + s * 0.30, y + s * 0.08, x + s * 0.10, y + s * 0.04); ctx.stroke();
+    el(x - s * 0.06, y + s * 0.02, s * 0.15, s * 0.12, COL.fur);
+    el(x + s * 0.06, y + s * 0.02, s * 0.15, s * 0.12, '#eabf92');
+    ctx.strokeStyle = COL.furD; ctx.lineWidth = s * 0.03;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.arc(x + s * 0.02, y - s * 0.06 + i * s * 0.065, s * 0.06, -0.6 * Math.PI, 0.1 * Math.PI); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x - s * 0.04, y - s * 0.07, s * 0.07, Math.PI * 0.9, Math.PI * 1.7); ctx.stroke();
+    ctx.save(); ctx.translate(x, y - s * 0.34); ctx.scale(s * 0.0022, s * 0.0022);
+    ctx.fillStyle = COL.heart; ctx.beginPath();
+    ctx.moveTo(0, 18); ctx.bezierCurveTo(-30, -2, -18, -28, 0, -12); ctx.bezierCurveTo(18, -28, 30, -2, 0, 18); ctx.fill();
+    ctx.restore();
   } else if (id === 'ga') {
     /* fotspår + pil bort */
     for (let i = 0; i < 3; i++) {
